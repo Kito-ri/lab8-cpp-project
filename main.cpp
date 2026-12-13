@@ -2,6 +2,6 @@
 
 int main()
 {
-    std::cout << "Git lab 8 \n";
+    std::cout << "Git Lab 8 - development\n";
     return 0;
 }

@@ -1,6 +1,5 @@
 #include <iostream>
 #include <fstream>
-
 #include "file_reader.h"
 
 int readBanks(Bank banks[], int maxSize)

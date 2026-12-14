@@ -1,2 +1,8 @@
 .DS_Store
 /lab8
+.vscode/
+*.o
+*.out
+*.dSYM/
+/main
+/exchange

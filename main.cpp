@@ -11,6 +11,7 @@ void showBanks(const Bank banks[], int size);
 int main()
 {
     std::cout << "Git Lab 8 - merged version\n";
+    std::cout << "Groupe: 26\n";
 
     Bank banks[MAX_BANKS]{};
 

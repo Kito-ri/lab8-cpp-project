@@ -1,11 +1,11 @@
 #include "exchange.h"
 
-bool isBelarusbank(const Bank* bank)
+bool isBelarusbank(const Bank *bank)
 {
     return bank->name == "Беларусбанк";
 }
 
-bool isCheapBank(const Bank* bank)
+bool isCheapBank(const Bank *bank)
 {
     return bank->sell < 2.5;
 }
@@ -13,18 +13,16 @@ bool isCheapBank(const Bank* bank)
 int filterBanks(
     Bank banks[],
     int size,
-    Bank* selected[],
-    BankFilter filter
-)
+    Bank *selected[],
+    BankFilter filter)
 {
-    int count{0};
+    int count{};
 
-    for (int i{0}; i < size; ++i)
+    for (int i{}; i < size; ++i)
     {
         if (filter(&banks[i]))
         {
-            selected[count] = &banks[i];
-            ++count;
+            selected[count++] = &banks[i];
         }
     }
 

@@ -7,6 +7,7 @@
 #include "file_reader.h"
 #include "exchange.h"
 #include "sorting.h"
+#include "processing.h"
 
 int utf8Length(const std::string &text)
 {
@@ -110,6 +111,7 @@ int main()
                   << "2. Show Belarusbank branches\n"
                   << "3. Show banks with sell rate < 2.5\n"
                   << "4. Sort banks\n"
+                  << "5. Show maximum currency spread\n"
                   << "0. Exit\n"
                   << "Choose: ";
 
@@ -205,7 +207,13 @@ int main()
 
             break;
         }
-
+        case 5:
+            std::cout << "Maximum currency spread: "
+                      << std::fixed
+                      << std::setprecision(3)
+                      << process(banks, size)
+                      << '\n';
+            break;
         case 0:
             return 0;
 

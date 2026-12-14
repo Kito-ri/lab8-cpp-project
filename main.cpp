@@ -2,6 +2,6 @@
 
 int main()
 {
-    std::cout << "Git lab 8 \n";
+    std::cout << "Groupe: 26\n";
     return 0;
 }

@@ -6,3 +6,12 @@
 *.dSYM/
 /main
 /exchange
+.DS_Store
+.vscode/
+*.o
+*.d
+*.dSYM/
+build/
+main-project/lab8
+main-project/lab9
+unit-test-project/tests

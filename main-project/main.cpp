@@ -82,7 +82,7 @@ bool readChoice(int &choice)
 int main()
 {
     std::cout << "Git Lab 8 - Variant 4: Currency exchange\n";
-    std::cout << "Группа: 26\n";
+    std::cout << "Groupe: 26\n";
 
     Bank banks[MAX_BANKS]{};
 

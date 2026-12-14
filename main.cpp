@@ -4,6 +4,8 @@
 #include "bank.h"
 #include "file_reader.h"
 
+int utf8Width(const std::string &text, int width);
+int utf8Length(const std::string &text);
 void showBanks(const Bank banks[], int size);
 
 int main()
@@ -26,15 +28,18 @@ int main()
 
 void showBanks(const Bank banks[], int size)
 {
+    constexpr int BANK_WIDTH{20};
+    constexpr int RATE_WIDTH{10};
+
     std::cout << '\n';
 
     std::cout << std::left
-              << std::setw(30) << "Bank"
-              << std::setw(10) << "Buy"
-              << std::setw(10) << "Sell"
+              << std::setw(BANK_WIDTH) << "Bank"
+              << std::setw(RATE_WIDTH) << "Buy"
+              << std::setw(RATE_WIDTH) << "Sell"
               << "Address\n";
 
-    std::cout << std::string(90, '-') << '\n';
+    std::cout << std::string(80, '-') << '\n';
 
     std::cout << std::fixed
               << std::setprecision(3);
@@ -42,9 +47,30 @@ void showBanks(const Bank banks[], int size)
     for (int i{0}; i < size; ++i)
     {
         std::cout << std::left
-                  << std::setw(30) << banks[i].name
-                  << std::setw(10) << banks[i].buy
-                  << std::setw(10) << banks[i].sell
+                  << std::setw(utf8Width(banks[i].name, BANK_WIDTH))
+                  << banks[i].name
+                  << std::setw(RATE_WIDTH) << banks[i].buy
+                  << std::setw(RATE_WIDTH) << banks[i].sell
                   << banks[i].address << '\n';
     }
+}
+
+int utf8Length(const std::string &text)
+{
+    int length{0};
+
+    for (unsigned char ch : text)
+    {
+        if ((ch & 0xC0) != 0x80)
+        {
+            ++length;
+        }
+    }
+
+    return length;
+}
+
+int utf8Width(const std::string &text, int width)
+{
+    return width + static_cast<int>(text.size()) - utf8Length(text);
 }

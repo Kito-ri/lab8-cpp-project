@@ -3,10 +3,11 @@
 #include "constants.h"
 #include "bank.h"
 #include "file_reader.h"
+#include "exchange.h"
 
 int utf8Width(const std::string &text, int width);
 int utf8Length(const std::string &text);
-void showBanks(const Bank banks[], int size);
+void showBanks(Bank *const banks[], int size);
 
 int main()
 {
@@ -24,10 +25,70 @@ int main()
 
     std::cout << "Loaded banks: " << size << '\n';
 
-    showBanks(banks, size);
+    Bank *selected[MAX_BANKS]{};
+
+    for (int i{0}; i < size; ++i)
+    {
+        selected[i] = &banks[i];
+    }
+
+    int selectedSize{size};
+    int choice{};
+
+    do
+    {
+        std::cout << "\n===== MENU =====\n";
+        std::cout << "1. Show all banks\n";
+        std::cout << "2. Show Belarusbank branches\n";
+        std::cout << "3. Show banks with sell rate < 2.5\n";
+        std::cout << "0. Exit\n";
+        std::cout << "Choose: ";
+
+        if (!(std::cin >> choice))
+        {
+            return 1;
+        }
+
+        switch (choice)
+        {
+        case 1:
+            for (int i{0}; i < size; ++i)
+            {
+                selected[i] = &banks[i];
+            }
+
+            selectedSize = size;
+            showBanks(selected, selectedSize);
+            break;
+
+        case 2:
+            selectedSize = filterBanks(
+                banks, size, selected, isBelarusbank);
+
+            showBanks(selected, selectedSize);
+            break;
+
+        case 3:
+            selectedSize = filterBanks(
+                banks, size, selected, isCheapBank);
+
+            showBanks(selected, selectedSize);
+            break;
+
+        case 0:
+            std::cout << "Goodbye!\n";
+            break;
+
+        default:
+            std::cout << "Invalid choice\n";
+        }
+
+    } while (choice != 0);
+
+    return 0;
 }
 
-void showBanks(const Bank banks[], int size)
+void showBanks(Bank *const banks[], int size)
 {
     constexpr int BANK_WIDTH{20};
     constexpr int RATE_WIDTH{10};
@@ -48,11 +109,11 @@ void showBanks(const Bank banks[], int size)
     for (int i{0}; i < size; ++i)
     {
         std::cout << std::left
-                  << std::setw(utf8Width(banks[i].name, BANK_WIDTH))
-                  << banks[i].name
-                  << std::setw(RATE_WIDTH) << banks[i].buy
-                  << std::setw(RATE_WIDTH) << banks[i].sell
-                  << banks[i].address << '\n';
+                  << std::setw(utf8Width(banks[i]->name, BANK_WIDTH))
+                  << banks[i]->name
+                  << std::setw(RATE_WIDTH) << banks[i]->buy
+                  << std::setw(RATE_WIDTH) << banks[i]->sell
+                  << banks[i]->address << '\n';
     }
 }
 
